@@ -1,0 +1,390 @@
+{
+  "version": 1,
+  "method": "validation_quantile",
+  "quantiles": [
+    0.33,
+    0.66,
+    0.9
+  ],
+  "n_samples_global": 7395,
+  "global": {
+    "mild": [
+      0.95,
+      0.98
+    ],
+    "moderate": [
+      0.98,
+      0.999
+    ],
+    "severe": [
+      0.999,
+      1.01
+    ]
+  },
+  "per_class": {
+    "Apple___Apple_scab": {
+      "mild": [
+        0.95,
+        0.98
+      ],
+      "moderate": [
+        0.98,
+        0.999
+      ],
+      "severe": [
+        0.999,
+        1.01
+      ]
+    },
+    "Apple___Black_rot": {
+      "mild": [
+        0.95,
+        0.98
+      ],
+      "moderate": [
+        0.98,
+        0.999
+      ],
+      "severe": [
+        0.999,
+        1.01
+      ]
+    },
+    "Apple___Cedar_apple_rust": {
+      "mild": [
+        0.95,
+        0.98
+      ],
+      "moderate": [
+        0.98,
+        0.999
+      ],
+      "severe": [
+        0.999,
+        1.01
+      ]
+    },
+    "Cherry_(including_sour)___Powdery_mildew": {
+      "mild": [
+        0.95,
+        0.98
+      ],
+      "moderate": [
+        0.98,
+        0.999
+      ],
+      "severe": [
+        0.999,
+        1.01
+      ]
+    },
+    "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": {
+      "mild": [
+        0.8665,
+        0.98
+      ],
+      "moderate": [
+        0.98,
+        0.9983
+      ],
+      "severe": [
+        0.9983,
+        1.01
+      ]
+    },
+    "Corn_(maize)___Common_rust_": {
+      "mild": [
+        0.95,
+        0.98
+      ],
+      "moderate": [
+        0.98,
+        0.999
+      ],
+      "severe": [
+        0.999,
+        1.01
+      ]
+    },
+    "Corn_(maize)___Northern_Leaf_Blight": {
+      "mild": [
+        0.95,
+        0.98
+      ],
+      "moderate": [
+        0.98,
+        0.999
+      ],
+      "severe": [
+        0.999,
+        1.01
+      ]
+    },
+    "Grape___Black_rot": {
+      "mild": [
+        0.95,
+        0.98
+      ],
+      "moderate": [
+        0.98,
+        0.999
+      ],
+      "severe": [
+        0.999,
+        1.01
+      ]
+    },
+    "Grape___Esca_(Black_Measles)": {
+      "mild": [
+        0.95,
+        0.98
+      ],
+      "moderate": [
+        0.98,
+        0.999
+      ],
+      "severe": [
+        0.999,
+        1.01
+      ]
+    },
+    "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": {
+      "mild": [
+        0.95,
+        0.98
+      ],
+      "moderate": [
+        0.98,
+        0.999
+      ],
+      "severe": [
+        0.999,
+        1.01
+      ]
+    },
+    "Orange___Haunglongbing_(Citrus_greening)": {
+      "mild": [
+        0.95,
+        0.98
+      ],
+      "moderate": [
+        0.98,
+        0.999
+      ],
+      "severe": [
+        0.999,
+        1.01
+      ]
+    },
+    "Peach___Bacterial_spot": {
+      "mild": [
+        0.95,
+        0.98
+      ],
+      "moderate": [
+        0.98,
+        0.999
+      ],
+      "severe": [
+        0.999,
+        1.01
+      ]
+    },
+    "Pepper,_bell___Bacterial_spot": {
+      "mild": [
+        0.95,
+        0.98
+      ],
+      "moderate": [
+        0.98,
+        0.999
+      ],
+      "severe": [
+        0.999,
+        1.01
+      ]
+    },
+    "Potato___Early_blight": {
+      "mild": [
+        0.95,
+        0.98
+      ],
+      "moderate": [
+        0.98,
+        0.999
+      ],
+      "severe": [
+        0.999,
+        1.01
+      ]
+    },
+    "Potato___Late_blight": {
+      "mild": [
+        0.9145,
+        0.98
+      ],
+      "moderate": [
+        0.98,
+        0.999
+      ],
+      "severe": [
+        0.999,
+        1.01
+      ]
+    },
+    "Squash___Powdery_mildew": {
+      "mild": [
+        0.95,
+        0.98
+      ],
+      "moderate": [
+        0.98,
+        0.999
+      ],
+      "severe": [
+        0.999,
+        1.01
+      ]
+    },
+    "Strawberry___Leaf_scorch": {
+      "mild": [
+        0.95,
+        0.98
+      ],
+      "moderate": [
+        0.98,
+        0.999
+      ],
+      "severe": [
+        0.999,
+        1.01
+      ]
+    },
+    "Tomato___Bacterial_spot": {
+      "mild": [
+        0.95,
+        0.98
+      ],
+      "moderate": [
+        0.98,
+        0.999
+      ],
+      "severe": [
+        0.999,
+        1.01
+      ]
+    },
+    "Tomato___Early_blight": {
+      "mild": [
+        0.8136,
+        0.9345
+      ],
+      "moderate": [
+        0.9345,
+        0.9894
+      ],
+      "severe": [
+        0.9894,
+        1.01
+      ]
+    },
+    "Tomato___Late_blight": {
+      "mild": [
+        0.95,
+        0.98
+      ],
+      "moderate": [
+        0.98,
+        0.999
+      ],
+      "severe": [
+        0.999,
+        1.01
+      ]
+    },
+    "Tomato___Leaf_Mold": {
+      "mild": [
+        0.95,
+        0.98
+      ],
+      "moderate": [
+        0.98,
+        0.999
+      ],
+      "severe": [
+        0.999,
+        1.01
+      ]
+    },
+    "Tomato___Septoria_leaf_spot": {
+      "mild": [
+        0.8593,
+        0.9759
+      ],
+      "moderate": [
+        0.9759,
+        0.998
+      ],
+      "severe": [
+        0.998,
+        1.01
+      ]
+    },
+    "Tomato___Spider_mites Two-spotted_spider_mite": {
+      "mild": [
+        0.95,
+        0.98
+      ],
+      "moderate": [
+        0.98,
+        0.999
+      ],
+      "severe": [
+        0.999,
+        1.01
+      ]
+    },
+    "Tomato___Target_Spot": {
+      "mild": [
+        0.8851,
+        0.9699
+      ],
+      "moderate": [
+        0.9699,
+        0.9955
+      ],
+      "severe": [
+        0.9955,
+        1.01
+      ]
+    },
+    "Tomato___Tomato_Yellow_Leaf_Curl_Virus": {
+      "mild": [
+        0.95,
+        0.98
+      ],
+      "moderate": [
+        0.98,
+        0.999
+      ],
+      "severe": [
+        0.999,
+        1.01
+      ]
+    },
+    "Tomato___Tomato_mosaic_virus": {
+      "mild": [
+        0.9405,
+        0.98
+      ],
+      "moderate": [
+        0.98,
+        0.9988
+      ],
+      "severe": [
+        0.9988,
+        1.01
+      ]
+    }
+  }
+}

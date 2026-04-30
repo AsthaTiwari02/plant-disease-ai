@@ -1,0 +1,20 @@
+__pycache__/
+*.pyc
+*.pyo
+
+# dataset (VERY IMPORTANT)
+data/
+dataset/
+raw/
+
+# logs
+logs/
+
+# optional heavy files (IMPORTANT)
+*.h5
+*.keras
+*.zip
+
+# virtual env
+venv/
+.env

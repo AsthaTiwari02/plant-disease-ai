@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Plant AI Scanner Pro</title>
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+body {
+  background: linear-gradient(135deg, #d1fae5, #ecfdf5);
+  overflow-x: hidden;
+}
+
+/* Glass */
+.glass {
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255,255,255,0.4);
+}
+
+/* Animations */
+.fade-in {
+  animation: fadeIn 0.6s ease forwards;
+}
+.slide-left {
+  animation: slideLeft 0.6s ease forwards;
+}
+.slide-right {
+  animation: slideRight 0.6s ease forwards;
+}
+
+@keyframes fadeIn {
+  from {opacity:0; transform: translateY(20px);}
+  to {opacity:1; transform: translateY(0);}
+}
+
+@keyframes slideLeft {
+  from {opacity:0; transform: translateX(-50px);}
+  to {opacity:1; transform: translateX(0);}
+}
+
+@keyframes slideRight {
+  from {opacity:0; transform: translateX(50px);}
+  to {opacity:1; transform: translateX(0);}
+}
+
+/* Loader */
+.loader {
+  border: 4px solid #bbf7d0;
+  border-top: 4px solid #16a34a;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}
+
+/* Hover Glow */
+.glow:hover {
+  box-shadow: 0 0 25px rgba(34,197,94,0.5);
+  transform: scale(1.03);
+}
+</style>
+</head>
+
+<body class="flex items-center justify-center min-h-screen font-sans">
+
+<div class="flex w-[900px] shadow-2xl rounded-3xl overflow-hidden">
+
+  <!-- LEFT SIDE -->
+  <div class="w-1/2 bg-gradient-to-br from-green-500 to-emerald-600 text-white p-8 flex flex-col justify-center slide-left">
+
+    <h1 class="text-4xl font-bold mb-4">
+      🌿 Plant AI
+    </h1>
+
+    <p class="text-lg opacity-90">
+      Detect plant diseases instantly using AI.
+    </p>
+
+    <div class="mt-10 space-y-4 text-sm opacity-90">
+      <p>✔ 38+ Diseases Supported</p>
+      <p>✔ Fast AI Detection</p>
+      <p>✔ Smart Recommendations</p>
+    </div>
+
+  </div>
+
+  <!-- RIGHT SIDE -->
+  <div class="w-1/2 p-8 glass slide-right">
+
+    <h2 class="text-2xl font-bold text-green-700 mb-4">
+      Scan Your Leaf
+    </h2>
+
+    <!-- Preview -->
+    <img id="preview"
+      class="hidden w-full h-48 object-cover rounded-xl mb-4 shadow-lg fade-in"/>
+
+    <!-- Upload -->
+    <input type="file" id="fileInput"
+      class="mb-4 w-full border p-2 rounded"
+      accept="image/*"
+      onchange="previewImage(event)" />
+
+    <!-- Button -->
+    <button onclick="uploadImage()"
+      class="w-full bg-green-600 text-white py-3 rounded-xl glow transition font-semibold">
+      🚀 Analyze
+    </button>
+
+    <!-- Loader -->
+    <div id="loader" class="hidden mt-5 flex justify-center">
+      <div class="loader"></div>
+    </div>
+
+    <!-- RESULT -->
+    <div id="result" class="mt-6 hidden space-y-3 fade-in">
+
+      <div class="p-3 rounded-xl bg-green-100">
+        🌱 <b>Disease:</b> <span id="disease"></span>
+      </div>
+
+      <div class="p-3 rounded-xl bg-blue-100">
+        📊 <b>Confidence:</b> <span id="confidence"></span>%
+      </div>
+
+      <div class="p-3 rounded-xl bg-yellow-100">
+        ⚠ <b>Severity:</b> <span id="severity"></span>
+      </div>
+
+      <div class="p-3 rounded-xl bg-gray-100">
+        💡 <b>Recommendation:</b> <span id="recommendation"></span>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+let imageFile = null;
+
+/* Preview */
+function previewImage(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  imageFile = file;
+
+  const preview = document.getElementById("preview");
+  preview.src = URL.createObjectURL(file);
+  preview.classList.remove("hidden");
+}
+
+/* Upload */
+async function uploadImage() {
+  if (!imageFile) {
+    alert("Select image first");
+    return;
+  }
+
+  const formData = new FormData();
+  formData.append("file", imageFile);
+
+  document.getElementById("loader").classList.remove("hidden");
+  document.getElementById("result").classList.add("hidden");
+
+  try {
+    const res = await fetch("http://127.0.0.1:8000/predict", {
+      method: "POST",
+      body: formData
+    });
+
+    const data = await res.json();
+
+    document.getElementById("loader").classList.add("hidden");
+    document.getElementById("result").classList.remove("hidden");
+
+    document.getElementById("disease").innerText = data.disease_name || "-";
+    document.getElementById("confidence").innerText = data.confidence || 0;
+    document.getElementById("severity").innerText = data.severity || "-";
+    document.getElementById("recommendation").innerText = data.recommendation || "-";
+
+  } catch (err) {
+    document.getElementById("loader").classList.add("hidden");
+    alert("Backend error");
+  }
+}
+</script>
+
+</body>
+</html>
